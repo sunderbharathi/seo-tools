@@ -55,4 +55,7 @@ test('link plan finds orphans and broken links', () => {
   const r = linkGraph(new Map([['/', '<a href="/a/">A</a><a class="x" href="/gone">G</a>'], ['/a', '<a href="/">home</a>'], ['/orphan', '']]), 'https://example.com');
   assert.equal(r.counts[0].page, '/orphan');
   assert.deepEqual(r.broken, [{ from: '/', to: '/gone' }]);
+  const rel = linkGraph(new Map([['/blog/a/', '<a href="../b/">b</a><a href="c/">c</a>'], ['/blog/b/', ''], ['/blog/a/c/', '']]), 'https://example.com');
+  assert.deepEqual(rel.broken, []);
+  assert.deepEqual(rel.counts.filter(c => c.inbound === 1).map(c => c.page), ['/blog/a/c', '/blog/b']);
 });

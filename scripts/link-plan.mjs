@@ -5,14 +5,17 @@ import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const clean = p => p.replace(/index\.html$/, '').replace(/(.)\/$/, '$1');
+// Keys keep the trailing slash of folder pages, so relative links resolve as a browser would.
+const folder = p => p.replace(/index\.html$/, '');
 
 export function linkGraph(pages, origin) {
-  const inbound = new Map([...pages.keys()].map(k => [k, new Set()]));
+  const inbound = new Map([...pages.keys()].map(k => [clean(k), new Set()]));
   const broken = [];
-  for (const [from, html] of pages) {
+  for (const [base, html] of pages) {
+    const from = clean(base);
     for (const [, href] of html.matchAll(/<a\s[^>]*?href\s*=\s*["']([^"']+)["']/gi)) {
       let url;
-      try { url = new URL(href, origin + from); } catch { continue; }
+      try { url = new URL(href, origin + base); } catch { continue; }
       if (url.origin !== origin) continue;
       const to = clean(url.pathname);
       if (to === from) continue;
@@ -29,7 +32,7 @@ export async function readSite(dir) {
   for (const e of await readdir(dir, { recursive: true, withFileTypes: true })) {
     if (!e.isFile() || !e.name.endsWith('.html')) continue;
     const file = join(e.parentPath ?? e.path, e.name);
-    pages.set(clean('/' + relative(dir, file).replace(/\\/g, '/')), await readFile(file, 'utf8'));
+    pages.set(folder('/' + relative(dir, file).replace(/\\/g, '/')), await readFile(file, 'utf8'));
   }
   return pages;
 }
