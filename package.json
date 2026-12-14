@@ -1,0 +1,15 @@
+{
+  "name": "seo-tools",
+  "version": "0.1.0",
+  "description": "Free SEO tools that run in your browser. Your data never leaves it.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node scripts/demo.mjs",
+    "update-data": "node scripts/update-google-updates.mjs",
+    "serve": "python -m http.server 8321"
+  }
+}

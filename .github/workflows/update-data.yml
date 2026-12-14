@@ -1,0 +1,23 @@
+# Weekly: refresh the Google update dates. GitHub pauses schedules after 60 quiet days.
+name: Update Google update dates
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/update-google-updates.mjs && node --test
+      - run: |
+          git diff --quiet data/ && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "data: refresh Google update dates"
+          git push

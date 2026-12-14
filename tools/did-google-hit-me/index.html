@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+<title>Did Google hit me? Check a traffic drop against update dates</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main>
+<p><a href="../../">All tools</a></p>
+<h1>Did Google hit me?</h1>
+<ol>
+<li>In Search Console, open Performance, pick the longest date range, then Export, "Download CSV".</li>
+<li>Choose the ZIP below. It is read on your device and not uploaded.</li>
+<li>Optional: export again in Compare mode (two periods) to see which queries and pages lost most.</li>
+</ol>
+<label>Search Console export (ZIP or CSV files) <input type="file" id="files" multiple accept=".zip,.csv"></label>
+<div id="out" aria-live="polite"></div>
+<details class="box"><summary>How the verdict works, and its limits</summary>
+<p>Daily clicks after an update starts (until 14 days after it ends) are compared with the same weekdays in the 28 days before. A drop larger than twice your normal weekly swing (and at least 10%) is "likely"; larger than one swing is "possible". It steps down if traffic was already falling, or if the same weeks fell last year. With little data or gaps it says "inconclusive".</p>
+<p>A date match is not proof of cause. Site changes, seasons, lost rankings for other reasons and changes to the results page can look the same. Update dates come from the <a href="https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history">Google Search Status Dashboard</a>.</p>
+</details>
+</main><script type="module" src="app.js"></script></body></html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+<title>AI Overview opt-out calculator</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main>
+<p><a href="../../">All tools</a></p>
+<h1>AI Overview opt-out calculator</h1>
+<p>Search Console lets site owners opt out of AI Overviews and AI Mode. This estimates what that might cost. It cannot know the answer, so you set the assumptions and see a range.</p>
+<label>Per-page export from the generative AI report (CSV or ZIP) <input type="file" id="ai" accept=".zip,.csv"></label>
+<label>Optional: per-page export from the normal Performance report <input type="file" id="web" accept=".zip,.csv"></label>
+<fieldset class="box"><legend>Assumptions (% of AI impressions)</legend>
+<label>Become clicks today: <input type="number" id="ctrLow" value="0.5" min="0" max="100" step="0.1"> to <input type="number" id="ctrHigh" value="3" min="0" max="100" step="0.1"></label>
+<label>Would return as normal clicks if you opt out: <input type="number" id="recoveryLow" value="0" min="0" max="100" step="0.1"> to <input type="number" id="recoveryHigh" value="2" min="0" max="100" step="0.1"></label>
+<p class="muted">These defaults are placeholders, not research findings. If your file has a Clicks column, your measured clicks replace the first row.</p>
+</fieldset>
+<div id="out" aria-live="polite"></div>
+</main><script type="module" src="app.js"></script></body></html>
