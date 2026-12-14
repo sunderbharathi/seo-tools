@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Cannibalisation finder</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main>
+<p><a href="../../">All tools</a></p>
+<h1>Cannibalisation finder</h1>
+<p>Queries where two or more of your pages share the impressions. Needs query and page in the same file (Search Console API or Looker Studio export).</p>
+<p class="muted">Read on your device. Nothing is uploaded.</p>
+<label>CSV with query, page, clicks, impressions <input type="file" id="file" accept=".csv"></label>
+<div id="out" aria-live="polite"></div>
+<p class="muted"><strong>Limits:</strong> Two pages on one query is not always a problem. Read both before merging or redirecting anything.</p>
+</main><script type="module" src="app.js"></script></body></html>

@@ -10,6 +10,14 @@ Free SEO tools that run in your browser. No sign-up, no server, and your files a
 |---|---|
 | [Did Google hit me?](tools/did-google-hit-me/) | Does my traffic drop line up with a Google ranking update? |
 | [AI opt-out calculator](tools/ai-optout-calculator/) | What might I lose by opting out of AI Overviews and AI Mode? |
+| [AI crawler vs referral ratio](tools/ai-crawler-ratio/) | Which AI companies crawl me, and do they send visitors back? |
+| [Quick wins](tools/quick-wins/) | Which page-one results get fewer clicks than my usual? |
+| [Cannibalisation finder](tools/cannibalisation-finder/) | Which of my pages compete for the same query? |
+| [Change impact](tools/change-impact/) | Did the pages I changed move differently from the rest? |
+| `node scripts/link-plan.mjs <dist> <site>` | Which pages have too few internal links, and which links are broken? |
+| [Update feed](feed.xml) | Tell me when Google starts or finishes a ranking update |
+
+A Discover drop can be checked with "Did Google hit me?" by choosing a Discover export. That has not been tried on a real Discover export yet.
 
 ## Demo
 
@@ -50,6 +58,7 @@ You set both rates as a low to high range. The defaults are placeholders, not re
 ## Limits
 
 - A matching date is not proof that Google caused a drop.
+- Tested on the real Search Console data of one small site (16 months, pulled through the API). It had too few clicks, so every verdict was "inconclusive", as designed. Drop detection has not yet been validated on a real busy site.
 - Not yet validated against a wide set of real exports. Reports of wrong verdicts are very welcome (with made-up data that reproduces them).
 - The opt-out calculator accepts any per-page CSV with a page column and an Impressions column; if Google's export uses other headings, please open an issue.
 - Export headings are expected in English.

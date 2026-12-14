@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Quick wins</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main>
+<p><a href="../../">All tools</a></p>
+<h1>Quick wins</h1>
+<p>Page-one queries or pages whose click rate is below your own usual rate for that position.</p>
+<p class="muted">Read on your device. Nothing is uploaded.</p>
+<label>Queries.csv, Pages.csv or the export ZIP <input type="file" id="file" accept=".zip,.csv"></label><label>Minimum impressions <input type="number" id="min" value="100" min="1"></label>
+<div id="out" aria-live="polite"></div>
+<p class="muted"><strong>Limits:</strong> "Extra clicks" assumes the row could reach your own median. It is a priority order, not a forecast. A result needs at least three rows at the same position.</p>
+</main><script type="module" src="app.js"></script></body></html>

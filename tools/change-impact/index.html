@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Change impact</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main>
+<p><a href="../../">All tools</a></p>
+<h1>Change impact</h1>
+<p>Did the pages you changed move differently from the pages you left alone?</p>
+<p class="muted">Read on your device. Nothing is uploaded.</p>
+<label>CSV with date, page, clicks <input type="file" id="file" accept=".csv"></label><label>Change date <input type="date" id="date"></label><label>Changed page URLs, one per line <textarea id="pages" rows="4" style="width:100%"></textarea></label>
+<div id="out" aria-live="polite"></div>
+<p class="muted"><strong>Limits:</strong> Pages with no clicks on a day are simply absent from most exports. Pick unchanged pages that are similar; an internal-link change can also move them.</p>
+</main><script type="module" src="app.js"></script></body></html>

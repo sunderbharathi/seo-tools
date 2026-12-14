@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>AI crawler vs referral ratio</title><link rel="stylesheet" href="../../style.css"></head>
+<body><main>
+<p><a href="../../">All tools</a></p>
+<h1>AI crawler vs referral ratio</h1>
+<p>Drop a web server access log (Apache or Nginx "combined" format). See how often each AI company crawls you and how many visitors it sends back.</p>
+<p class="muted">Read on your device. Nothing is uploaded.</p>
+<label>Access log (text) <input type="file" id="file"></label>
+<div id="out" aria-live="polite"></div>
+<p class="muted"><strong>Limits:</strong> Bots are recognised by their user-agent text, which can be faked. IP addresses are not verified. Visits without a referrer are not counted.</p>
+</main><script type="module" src="app.js"></script></body></html>

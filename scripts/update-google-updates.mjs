@@ -15,3 +15,15 @@ const list = [...byUrl.values()].sort((a, b) => a.begin.localeCompare(b.begin));
 if (!list.length) throw new Error('No ranking updates found; not overwriting.');
 await writeFile(file, JSON.stringify(list, null, 2) + '\n');
 console.log(`${list.length} ranking updates written`);
+
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const newest = [...list].reverse();
+await writeFile(new URL('../feed.xml', import.meta.url), `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Google ranking updates</title>
+<id>https://sunderbharathi.github.io/seo-tools/feed.xml</id>
+<author><name>seo-tools</name></author>
+<updated>${newest[0].end ?? newest[0].begin}T00:00:00Z</updated>
+${newest.map(u => `<entry><title>${esc(u.name)}${u.end ? ' (finished)' : ' (rolling out)'}</title><id>${esc(u.url)}</id><link href="${esc(u.url)}"/><updated>${u.end ?? u.begin}T00:00:00Z</updated><summary>Started ${u.begin}${u.end ? `, ended ${u.end}` : ''}. Check the effect on your site two weeks after it ends.</summary></entry>`).join('\n')}
+</feed>
+`);
